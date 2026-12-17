@@ -1,0 +1,61 @@
+classDiagram
+class Card {
+  <<abstract>>
+  -String name
+  -int cost
+  -CardType type
+  #boolean upgraded
+  +applyEffect(Player, Enemy)* void
+  +upgraded()* Card
+  #effectText()* String
+  +describe() String
+  +getName() String
+  +getCost() int
+  +getType() CardType
+  +isUpgraded() boolean
+}
+class CardType {
+  <<enumeration>>
+  ATTACK
+  SKILL
+  POWER
+}
+class AttackCard {
+  <<abstract>>
+  -int baseDamage
+  +getBaseDamage() int
+  #bonusDamage(Player) int
+}
+class SkillCard {
+  <<abstract>>
+  -int baseBlock
+}
+class PowerCard {
+  <<abstract>>
+}
+class CardFactory {
+  +create(String)$ Card
+  +randomRewardCards(int)$ List~Card~
+}
+class DeckManager {
+  -Deque~Card~ drawPile
+  -List~Card~ hand
+  -List~Card~ discardPile
+  +drawCards(int) void
+  -reshuffle() void
+  +playCard(int) Card
+  +discardHand() void
+  +getHand() List~Card~
+  +getDrawPileSize() int
+  +getDiscardPileSize() int
+}
+Card <|-- AttackCard
+Card <|-- SkillCard
+Card <|-- PowerCard
+AttackCard <|-- Strike
+AttackCard <|-- HeavyBlade
+SkillCard <|-- Defend
+PowerCard <|-- Inflame
+Card --> CardType
+CardFactory ..> Card
+DeckManager o-- Card
